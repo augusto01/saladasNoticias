@@ -279,7 +279,53 @@
   margin: 0;
 }
 
-/* --- SIDEBAR DERECHO Y WIDGETS --- */
+/* --- PAGINACIÓN --- */
+.news-pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 1rem;
+  padding-top: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.pagination-btn {
+  min-width: 40px;
+  height: 40px;
+  padding: 0 0.85rem;
+  border-radius: 8px;
+  border: 1px solid var(--border-color, #dee2e6);
+  background-color: #ffffff;
+  color: var(--color-dark, #1e293b);
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pagination-btn:hover:not(:disabled) {
+  border-color: var(--color-primary, #cca010);
+  color: var(--color-primary, #cca010);
+  background-color: var(--color-accent, #faf8f2);
+}
+
+.pagination-btn.active {
+  background-color: var(--color-primary, #cca010);
+  border-color: var(--color-primary, #cca010);
+  color: #ffffff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+}
+
+.pagination-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* --- SIDEBAR Y WIDGETS --- */
 .news-sidebar {
   display: flex;
   flex-direction: column;
@@ -354,39 +400,29 @@
   font-size: 1.1rem;
 }
 
-/* --- BANNER DE PUBLICIDAD SIDEBAR --- */
-.sidebar-widget.ad-widget {
+/* --- BLOQUE INSTITUCIONAL SIDEBAR (Anti-AdBlock y Fondo Transparente) --- */
+.sidebar-widget.inst-widget {
   width: 100%;
   display: flex;
   flex-direction: column;
   align-items: center;
   box-sizing: border-box;
+  background: transparent;
 }
 
-.ad-label {
-  font-size: 0.65rem;
-  color: transparent !important;
-  letter-spacing: 0.1em;
-  margin-bottom: 0.35rem;
-  text-transform: uppercase;
-  align-self: flex-start;
-}
-
-.ad-banner-link {
+.inst-card-link {
   display: flex;
   justify-content: center;
   align-items: center;
   width: 100%;
-  background-color: var(--color-accent, #ffffff);
-  border-radius: 8px;
-  overflow: hidden;
-  border: 1px solid #e2e8f0;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
   text-decoration: none;
-  padding: 0.5rem 0;
+  padding: 0;
 }
 
-.ad-banner-300-img {
+.inst-card-img {
   width: 100%;
   max-width: 300px;
   height: auto;
@@ -394,13 +430,14 @@
   object-fit: contain;
   display: block;
   margin: 0 auto;
+  background: transparent;
   border-radius: 6px;
   transform: translateZ(0);
   backface-visibility: hidden;
   transition: transform 0.3s ease, filter 0.3s ease;
 }
 
-.ad-banner-link:hover .ad-banner-300-img {
+.inst-card-link:hover .inst-card-img {
   transform: scale(1.02) translateZ(0);
   filter: brightness(1.03);
 }
@@ -471,7 +508,7 @@ a {
     height: 180px;
   }
 
-  .ad-banner-300-img {
+  .inst-card-img {
     max-width: 260px;
   }
 }

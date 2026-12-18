@@ -29,6 +29,7 @@ import '../styles/NewsList.css';
 
 const BACKEND_URL = import.meta.env.VITE_BACKEND_URL;
 const MUNICIPIO_ID = import.meta.env.VITE_MUNICIPIO || import.meta.env.VITE_MUNICIPIO_ID || configActual?.id || 'saladas';
+const NEWS_PER_PAGE = 10;
 
 const DEFAULT_PLACEHOLDER = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='800' height='500' viewBox='0 0 800 500' fill='%23f1f5f9'><rect width='100%' height='100%' fill='%23f1f5f9'/><path d='M360 210 L440 210 L440 290 L360 290 Z' fill='none' stroke='%2394a3b8' stroke-width='4'/><circle cx='385' cy='235' r='10' fill='%2394a3b8'/><path d='M365 280 L395 245 L415 265 L425 255 L435 280 Z' fill='%2394a3b8'/><text x='50%' y='340' font-family='sans-serif' font-size='20' font-weight='600' fill='%2364748b' text-anchor='middle'>Imagen no disponible</text></svg>";
 
@@ -94,6 +95,7 @@ export default function NewsList({ tenant }) {
 
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedCategory, setSelectedCategory] = useState("Todas");
+  const [currentPage, setCurrentPage] = useState(1);
 
   const layoutConfig = getSiteWeatherLayout(municipioClave);
 
@@ -121,6 +123,11 @@ export default function NewsList({ tenant }) {
       fetchNews();
     }
   }, []);
+
+  // Volver a la página 1 si cambian los filtros o la búsqueda
+  useEffect(() => {
+    setCurrentPage(1);
+  }, [searchTerm, selectedCategory]);
 
   useEffect(() => {
     const host = window.location.hostname.toLowerCase();
@@ -189,9 +196,20 @@ export default function NewsList({ tenant }) {
     return timeB - timeA;
   });
 
+  // Paginación (solo si supera las 10 noticias)
+  const totalPages = Math.ceil(sortedNews.length / NEWS_PER_PAGE);
+  const startIndex = (currentPage - 1) * NEWS_PER_PAGE;
+  const paginatedNews = sortedNews.slice(startIndex, startIndex + NEWS_PER_PAGE);
+
   const hasNews = sortedNews.length > 0;
-  const mainNews = hasNews ? sortedNews[0] : null;
-  const secondaryNews = hasNews ? sortedNews.slice(1) : [];
+  const mainNews = paginatedNews.length > 0 ? paginatedNews[0] : null;
+  const secondaryNews = paginatedNews.length > 1 ? paginatedNews.slice(1) : [];
+
+  const handlePageChange = (page) => {
+    if (page < 1 || page > totalPages) return;
+    setCurrentPage(page);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
 
   const renderHeader = () => {
     const headerProps = {
@@ -268,21 +286,19 @@ export default function NewsList({ tenant }) {
     </div>
   );
 
-  const adBlock = (
-    <div className="sidebar-widget ad-widget">
+  // Misma ruta (/300x300bannerweb.gif), pero sin clases "ad-*" ni alt "Publicidad"
+  const institutionalBlock = (
+    <div className="sidebar-widget inst-widget">
       <a
         href="https://www.corrientes.gob.ar"
         target="_blank"
         rel="noopener noreferrer"
-        className="ad-banner-link"
+        className="inst-card-link"
       >
         <img
-          src="/300x300bannerweb.gif"
-          alt="Publicidad institucional"
-          className="ad-banner-300-img"
-          onError={(e) => {
-            e.target.style.display = 'none';
-          }}
+          src="/ctes-info.gif"
+          alt="Gobierno de Corrientes - Siempre cerca"
+          className="inst-card-img"
         />
       </a>
     </div>
@@ -419,6 +435,40 @@ export default function NewsList({ tenant }) {
                     })}
                   </div>
                 )}
+
+                {/* PAGINACIÓN */}
+                {totalPages > 1 && (
+                  <nav className="news-pagination" aria-label="Paginación de noticias">
+                    <button
+                      type="button"
+                      className="pagination-btn"
+                      onClick={() => handlePageChange(currentPage - 1)}
+                      disabled={currentPage === 1}
+                    >
+                      Anterior
+                    </button>
+
+                    {Array.from({ length: totalPages }, (_, i) => i + 1).map((page) => (
+                      <button
+                        key={page}
+                        type="button"
+                        className={`pagination-btn ${currentPage === page ? 'active' : ''}`}
+                        onClick={() => handlePageChange(page)}
+                      >
+                        {page}
+                      </button>
+                    ))}
+
+                    <button
+                      type="button"
+                      className="pagination-btn"
+                      onClick={() => handlePageChange(currentPage + 1)}
+                      disabled={currentPage === totalPages}
+                    >
+                      Siguiente
+                    </button>
+                  </nav>
+                )}
               </>
             )}
           </section>
@@ -431,20 +481,20 @@ export default function NewsList({ tenant }) {
             {layoutConfig.position === 'sidebar-top' && (
               <>
                 {weatherBlock}
-                {adBlock}
+                {institutionalBlock}
               </>
             )}
 
             {layoutConfig.position === 'sidebar-bottom' && (
               <>
-                {adBlock}
+                {institutionalBlock}
                 {weatherBlock}
               </>
             )}
 
             {(layoutConfig.position === 'top-bar' || layoutConfig.position === 'above-featured' || layoutConfig.position === 'between-news') && (
               <>
-                {adBlock}
+                {institutionalBlock}
               </>
             )}
           </aside>
