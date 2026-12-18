@@ -83,17 +83,20 @@
 /* IMAGEN PRINCIPAL */
 .detail-main-img-wrapper {
   width: 100%;
-  max-height: 500px;
+  max-height: 420px;
   border-radius: 16px;
   overflow: hidden;
   margin-bottom: 2.5rem;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+  background-color: #f1f5f9;
 }
 
 .detail-main-img {
   width: 100%;
   height: 100%;
+  max-height: 420px;
   object-fit: cover;
+  object-position: center;
   display: block;
 }
 
@@ -153,8 +156,9 @@
 
 .markdown-img {
   width: 100%;
-  max-height: 500px;
+  max-height: 450px;
   object-fit: cover;
+  object-position: center;
   border-radius: 12px;
   box-shadow: 0 6px 20px rgba(0, 0, 0, 0.06);
 }
@@ -190,7 +194,7 @@
 }
 
 .gallery-item {
-  height: 220px;
+  height: 200px;
   border-radius: 12px;
   overflow: hidden;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
@@ -201,6 +205,7 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center;
   transition: transform 0.3s ease;
 }
 
@@ -259,7 +264,6 @@
 .more-news-section {
   margin-top: 4rem;
   padding-top: 2.5rem;
-  /* Borde superior dinámico según el color primario del municipio */
   border-top: 4px solid var(--color-primary, #0d6efd);
 }
 
@@ -308,6 +312,7 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center;
 }
 
 .more-news-content {
@@ -387,8 +392,6 @@
   transform: scale(1.02);
   filter: brightness(1.03);
 }
-
-
 
 /* RESPONSIVO MÓVIL Y TABLET */
 @media (max-width: 768px) {
